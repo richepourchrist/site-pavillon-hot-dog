@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;700&family=JetBrains+Mono&display=swap');
+
+:root {
+  --color-heritage-paper: #FDFCF7;
+  --color-heritage-ink: #1A1A1A;
+  --color-heritage-red: #C8102E;
+  --color-heritage-wood: #2D1B19;
+  --color-heritage-cream: #F5F2ED;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-heritage-paper: #131210;
+    --color-heritage-ink: #FAF9F5;
+    --color-heritage-red: #E03349;
+    --color-heritage-wood: #190F0D;
+    --color-heritage-cream: #1C1A17;
+  }
+}
+
+@theme {
+  --font-serif: "EB Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-heritage-paper: var(--color-heritage-paper);
+  --color-heritage-ink: var(--color-heritage-ink);
+  --color-heritage-red: var(--color-heritage-red);
+  --color-heritage-wood: var(--color-heritage-wood);
+  --color-heritage-cream: var(--color-heritage-cream);
+}
+
+@layer base {
+  body {
+    @apply bg-heritage-paper text-heritage-ink font-serif antialiased;
+    background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight border-heritage-ink;
+  }
+}
+
+@layer components {
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("https://www.transparenttextures.com/patterns/pinstripe.png");
+  }
+
+  .paper-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .engraved-text {
+    text-shadow: 0.5px 0.5px 0px rgba(255, 255, 255, 0.5);
+  }
+}
